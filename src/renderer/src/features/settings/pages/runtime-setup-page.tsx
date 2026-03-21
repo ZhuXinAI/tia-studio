@@ -16,10 +16,10 @@ import {
   createDefaultManagedRuntimesState,
   getManagedRuntimeStatus,
   installManagedRuntime,
-  managedRuntimeKinds,
   pickCustomRuntime,
   type ManagedRuntimeKind,
-  type ManagedRuntimesState
+  type ManagedRuntimesState,
+  runtimeSetupKinds
 } from '../runtimes/managed-runtimes-query'
 
 export function RuntimeSetupPage(): React.JSX.Element {
@@ -104,7 +104,7 @@ export function RuntimeSetupPage(): React.JSX.Element {
       </header>
 
       <div className="grid gap-4 xl:grid-cols-2">
-        {managedRuntimeKinds.map((kind) => {
+        {runtimeSetupKinds.map((kind) => {
           const runtime = state[kind]
 
           return (
